@@ -106,6 +106,11 @@ a {
 ul {
   padding-left: unset;
   margin-block: unset;
+  margin-right: var(--font-size-md);
+
+  > li {
+    transform: translateX(var(--font-size-md));
+  }
 }
 
 h1,

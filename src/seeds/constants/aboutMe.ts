@@ -59,7 +59,7 @@ export const aboutMe: { [locale in Locale]: AboutMeDTO } = {
             children: [
               {
                 mode: 'normal',
-                text: 'Full-stack developer specjalizujący się w React oraz TypeScript, z 6-letnim komercyjnym doświadczeniem w tworzeniu aplikacji webowych. Zawodowo skupiałem się głównie na warstwie Front-end, budując i rozwijając zaawansowane systemy od podstaw. Dostarczałem rozwiązania dla klientów z sektorów przemysłowego, bankowego i publicznego.',
+                text: 'Full-stack developer specjalizujący się w React oraz TypeScript, z 6-letnim komercyjnym doświadczeniem w tworzeniu aplikacji webowych. Zawodowo zajmowałem się przede wszystkim warstwą Front-end, budując i rozwijając zaawansowane systemy od podstaw. Dostarczałem rozwiązania dla klientów z sektorów: przemysłowego, bankowego i publicznego.',
                 type: 'text',
                 style: '',
                 detail: 0,
@@ -81,7 +81,7 @@ export const aboutMe: { [locale in Locale]: AboutMeDTO } = {
             children: [
               {
                 mode: 'normal',
-                text: 'React i TypeScript dla mnie to technologie pierwszego wyboru, jednak z łatwością adaptuję się do środowiska projektowego wymaganego przez dany biznes. W trakcie kariery zawodowej pracowałem również z takimi rozwiązaniami jak Angular, Blazor, .NET, REST API oraz relacyjne bazy danych SQL.',
+                text: 'React i TypeScript są dla mnie technologiami pierwszego wyboru, jednak z łatwością adaptuję się do środowiska projektowego wymaganego przez dany biznes. W trakcie kariery zawodowej pracowałem również z rozwiązaniami takimi jak Angular, Blazor, .NET, REST API oraz relacyjne bazy danych SQL.',
                 type: 'text',
                 style: '',
                 detail: 0,
@@ -103,7 +103,7 @@ export const aboutMe: { [locale in Locale]: AboutMeDTO } = {
             children: [
               {
                 mode: 'normal',
-                text: 'Poza pracą zawodową stale rozwijam swoje kompetencje poprzez realizację własnych projektów oraz samodzielną naukę. Korzystam z technologii takich jak Nest.js, Next.js, Node.js, Express.js, PostgreSQL, MySQL, SQLite oraz z innych narzędzi z ekosystemu JavaScript.',
+                text: 'Poza pracą zawodową stale rozwijam swoje kompetencje poprzez tworzenie własnych projektów oraz samodzielną naukę. Korzystam z technologii takich jak Nest.js, Next.js, Node.js, Express.js, PostgreSQL, MySQL, SQLite oraz z innych narzędzi ekosystemu JavaScript.',
                 type: 'text',
                 style: '',
                 detail: 0,
@@ -125,7 +125,7 @@ export const aboutMe: { [locale in Locale]: AboutMeDTO } = {
             children: [
               {
                 mode: 'normal',
-                text: 'Doświadczenie nabyte w mechatronice ukształtowało moje podejście inżynierskie oraz tok rozumowania. Zanim rozpocząłem karierę w IT, pracowałem w obszarze automatyki przemysłowej, gdzie zajmowałem się zaawansowanym programowaniem sterowników PLC Siemens. Połączenie wiedzy z zakresu programowania, automatyki, elektroniki oraz projektowania systemów pozwala mi spojrzeć na problemy techniczne z szerszej perspektywy i lepiej rozumieć realne potrzeby biznesu.',
+                text: 'Doświadczenie nabyte w mechatronice ukształtowało moje podejście inżynierskie oraz tok rozumowania. Zanim rozpocząłem karierę w IT, pracowałem w obszarze automatyki przemysłowej, gdzie zajmowałem się zaawansowanym programowaniem sterowników PLC Siemens. Połączenie wiedzy z zakresu programowania, automatyki, elektroniki oraz projektowania systemów pozwala mi spojrzeć na problemy z szerszej perspektywy i lepiej zrozumieć realne potrzeby biznesu.',
                 type: 'text',
                 style: '',
                 detail: 0,
@@ -147,7 +147,7 @@ export const aboutMe: { [locale in Locale]: AboutMeDTO } = {
             children: [
               {
                 mode: 'normal',
-                text: 'Tworzenie oprogramowania, programowanie mikroprocesorów, projektowanie układów elektronicznych, budowa rozwiązań IoT czy modelowanie elementów 3D to moje pasje, które towarzyszą mi od lat i pozwalają skutecznie przekuwać pomysły w gotowe, namacalne produkty.',
+                text: 'Tworzenie oprogramowania, programowanie mikroprocesorów, projektowanie układów elektronicznych, budowa rozwiązań IoT oraz modelowanie elementów 3D to moja pasja, która towarzyszy mi od lat i pozwala skutecznie przekuwać pomysły w gotowe, namacalne produkty.',
                 type: 'text',
                 style: '',
                 detail: 0,

@@ -88,9 +88,7 @@ export async function ExperienceStepCard({
 
               <ul>
                 {experienceStep.duties.map((duty: string): React.ReactNode => (
-                  <li key={duty} className={styles.duty}>
-                    {duty}
-                  </li>
+                  <li key={duty}>{duty}</li>
                 ))}
               </ul>
             </div>
