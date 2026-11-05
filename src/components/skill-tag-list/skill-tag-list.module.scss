@@ -21,6 +21,7 @@ $animation-delay: 40ms;
     cursor: pointer;
     animation: skill-in var(--animation-time) ease both;
     animation-delay: calc((var(--core-skills-count) - 1) * #{$animation-delay});
+    flex: auto;
 
     > .toggle_button_tag {
       transition:

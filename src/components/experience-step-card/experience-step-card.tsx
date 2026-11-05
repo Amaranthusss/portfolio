@@ -1,5 +1,6 @@
 import { DisplayDateRange } from '../display-date-range/display-date-range';
 import { SkillTagList } from '../skill-tag-list/skill-tag-list';
+import { CardLayout } from '../card-layout/card-layout';
 import { Image } from '../image/image';
 import { Card } from '../card/card';
 
@@ -11,7 +12,6 @@ import type { ExperienceStepCardProps } from './experience-step-card.interface';
 import type { ExperienceStepDTO } from '@/models/experienceStepDto';
 
 import styles from './experience-step-card.module.scss';
-import { CardLayout } from '../card-layout/card-layout';
 
 export async function ExperienceStepCard({
   experienceStep,
@@ -36,7 +36,7 @@ export async function ExperienceStepCard({
   };
 
   return (
-    <Card slug={experienceStep.slug} className={styles.card}>
+    <Card slug={experienceStep.slug}>
       <CardLayout>
         <CardLayout.Icon>
           <Image
@@ -44,14 +44,13 @@ export async function ExperienceStepCard({
             alt={getImageAlt(experienceStep)}
             width={64}
             height={64}
-            className={styles.icon}
           />
         </CardLayout.Icon>
 
         <CardLayout.Header>
           <h1>{experienceStep.position}</h1>
 
-          <span className={styles.location}>
+          <span>
             {experienceStep.company && (
               <>
                 {experienceStep.company}
@@ -77,9 +76,7 @@ export async function ExperienceStepCard({
 
         <CardLayout.Content>
           {experienceStep.description && (
-            <div className={styles.description}>
-              {experienceStep.description}
-            </div>
+            <div>{experienceStep.description}</div>
           )}
 
           {experienceStep.duties && experienceStep.duties.length > 0 && (
@@ -96,10 +93,7 @@ export async function ExperienceStepCard({
         </CardLayout.Content>
 
         <CardLayout.Skills>
-          <SkillTagList
-            className={styles.skill_list}
-            skills={experienceStep.skills}
-          />
+          <SkillTagList skills={experienceStep.skills} />
         </CardLayout.Skills>
       </CardLayout>
     </Card>

@@ -14,7 +14,7 @@ export function CertificationCard({
   certification,
 }: CertificationCardProps): React.ReactNode {
   return (
-    <Card slug={certification.slug} className={styles.card}>
+    <Card slug={certification.slug}>
       <CardLayout>
         <CardLayout.Icon>
           <Image
@@ -23,7 +23,6 @@ export function CertificationCard({
             width={64}
             height={64}
             theme={theme}
-            className={styles.icon}
             darkThemeSrc={certification.imageDarkTheme?.url}
           />
         </CardLayout.Icon>
@@ -31,7 +30,7 @@ export function CertificationCard({
         <CardLayout.Header>
           <h1>{certification.title}</h1>
 
-          <span className={styles.provider}>{certification.provider}</span>
+          <span>{certification.provider}</span>
 
           <DisplayDateRange
             endDate={certification.issueDate}

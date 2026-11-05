@@ -1,80 +1,53 @@
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.card_layout {
+  gap: var(--space-4) var(--space-4);
+  height: 100%;
 
-  > .header {
-    display: flex;
-    flex-direction: row;
-    gap: var(--space-4);
-    color: var(--header-color);
+  .icon {
+    $size: calc(var(--font-size-lg) + var(--font-size-lg));
 
-    > .icon {
-      $size: calc(var(--font-size-lg) + var(--font-size-lg));
-
-      display: grid;
-      place-items: center;
-      color: var(--header-color);
-      background-color: var(--infill-bg-color);
-      border-style: solid;
-      border-width: var(--border-width);
-      border-color: var(--border-color);
-      border-radius: var(--border-radius);
-      min-width: $size;
-      height: $size;
-    }
-
-    > .titles {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-
-      > .project_name {
-        font-size: var(--font-size-lg);
-        margin-block: unset;
-      }
-
-      > .additional_info {
-        font-size: var(--font-size-sm);
-
-        > .date_range {
-          color: var(--secondary-text-color);
-        }
-      }
-    }
-  }
-
-  > .preview {
     display: grid;
     place-items: center;
-    width: 100%;
+    color: var(--header-color);
+    background-color: var(--infill-bg-color);
     border-style: solid;
     border-width: var(--border-width);
     border-color: var(--border-color);
     border-radius: var(--border-radius);
-    overflow: hidden;
+    min-width: $size;
+    height: $size;
+  }
 
-    > .preview_image {
-      display: block;
+  > .titles > .additional_info > .date_range {
+    color: var(--secondary-text-color);
+  }
+
+  > .content_layout {
+    > .preview {
+      display: grid;
+      place-items: center;
       width: 100%;
-      height: auto;
+      border-style: solid;
+      border-width: var(--border-width);
+      border-color: var(--border-color);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+
+      > .preview_image {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
     }
   }
 
-  > .description {
-    text-align: justify;
-  }
-
-  > .skills {
+  > .skill_list {
     border-top-style: solid;
     border-top-width: var(--border-width);
     border-top-color: var(--border-color);
     padding-top: var(--space-4);
-    margin-top: auto;
   }
 
   > .toolbar {
-    grid-area: toolbar;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;

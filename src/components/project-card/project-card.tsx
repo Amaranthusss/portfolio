@@ -1,6 +1,7 @@
 import { DisplayDateRange } from '../display-date-range/display-date-range';
 import { SkillTagList } from '../skill-tag-list/skill-tag-list';
 import { AnchorButton } from '../button/_components/anchor-button/anchor-button';
+import { CardLayout } from '../card-layout/card-layout';
 import { Tooltip } from '../tooltip/tooltip';
 import { Icon } from '../icon/icon';
 import { Card } from '../card/card';
@@ -52,14 +53,16 @@ export async function ProjectCard({
               };
 
   return (
-    <Card key={project.id} slug={project.slug} className={styles.card}>
-      <div className={styles.header}>
-        <Tooltip title={t(categoryData.title)} className={styles.icon}>
-          <Icon icon={categoryData.icon} height={'var(--font-size-xxl)'} />
-        </Tooltip>
+    <Card slug={project.slug}>
+      <CardLayout className={styles.card_layout}>
+        <CardLayout.Icon>
+          <Tooltip title={t(categoryData.title)} className={styles.icon}>
+            <Icon icon={categoryData.icon} height={'var(--font-size-xxl)'} />
+          </Tooltip>
+        </CardLayout.Icon>
 
-        <div className={styles.titles}>
-          <h1 className={styles.project_name}>{project.name}</h1>
+        <CardLayout.Header className={styles.titles}>
+          <h1>{project.name}</h1>
 
           <div className={styles.additional_info}>
             {project.subname && project.subname.length > 0 && (
@@ -76,55 +79,58 @@ export async function ProjectCard({
               className={styles.date_range}
             />
           </div>
-        </div>
-      </div>
+        </CardLayout.Header>
 
-      <div className={styles.preview}>
-        {project.thumbnail && (
-          <Image
-            src={project.thumbnail.url}
-            alt={project.name}
-            loading={'eager'}
-            width={project.thumbnail.width}
-            height={project.thumbnail.height}
-            sizes={'(max-width: 768px) 100vw, 50vw'}
-            className={styles.preview_image}
-          />
-        )}
-      </div>
-
-      <div className={styles.description}>
-        {project.description && project.description}
-      </div>
-
-      <SkillTagList
-        skills={project.skills}
-        coreSkills={project.coreSkills}
-        className={styles.skills}
-      />
-
-      <div className={styles.toolbar}>
-        {project.links.map((link: LinkDTO): React.ReactNode => (
-          <AnchorButton
-            key={link.key}
-            href={link.url}
-            target={link.isExternal ? '_blank' : undefined}
-          >
-            {link.label}
-            {link.icon && (
-              <Icon icon={link.icon} height={'var(--font-size-xl)'} />
+        <CardLayout.Content className={styles.content_layout}>
+          <div className={styles.preview}>
+            {project.thumbnail && (
+              <Image
+                src={project.thumbnail.url}
+                alt={project.name}
+                loading={'eager'}
+                width={project.thumbnail.width}
+                height={project.thumbnail.height}
+                sizes={'(max-width: 768px) 100vw, 50vw'}
+                className={styles.preview_image}
+              />
             )}
-          </AnchorButton>
-        ))}
+          </div>
 
-        <AnchorButton
-          href={Route.ProjectsAndRealisations + '/' + project.slug}
-          aria-label={`read-details-about-project-${project.slug}`}
-        >
-          {t('read-details')}
-          <Icon icon={IconName.Read} height={'var(--font-size-xl)'} />
-        </AnchorButton>
-      </div>
+          <div className={styles.description}>
+            {project.description && project.description}
+          </div>
+        </CardLayout.Content>
+
+        <CardLayout.Skills className={styles.skill_list}>
+          <SkillTagList
+            skills={project.skills}
+            coreSkills={project.coreSkills}
+          />
+        </CardLayout.Skills>
+
+        <CardLayout.Footer className={styles.toolbar}>
+          {project.links.map((link: LinkDTO): React.ReactNode => (
+            <AnchorButton
+              key={link.key}
+              href={link.url}
+              target={link.isExternal ? '_blank' : undefined}
+            >
+              {link.label}
+              {link.icon && (
+                <Icon icon={link.icon} height={'var(--font-size-xl)'} />
+              )}
+            </AnchorButton>
+          ))}
+
+          <AnchorButton
+            href={Route.ProjectsAndRealisations + '/' + project.slug}
+            aria-label={`read-details-about-project-${project.slug}`}
+          >
+            {t('read-details')}
+            <Icon icon={IconName.Read} height={'var(--font-size-xl)'} />
+          </AnchorButton>
+        </CardLayout.Footer>
+      </CardLayout>
     </Card>
   );
 }

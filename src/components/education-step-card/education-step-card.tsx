@@ -27,7 +27,7 @@ export async function EducationStepCard({
   };
 
   return (
-    <Card slug={educationStep.slug} className={styles.card}>
+    <Card slug={educationStep.slug}>
       <CardLayout>
         <CardLayout.Icon>
           <Image
@@ -35,7 +35,6 @@ export async function EducationStepCard({
             alt={getImageAlt(educationStep)}
             width={64}
             height={64}
-            className={styles.icon}
           />
         </CardLayout.Icon>
 
@@ -43,9 +42,7 @@ export async function EducationStepCard({
           <h1>{educationStep.degree ?? educationStep.projectTitle}</h1>
 
           {educationStep.institution && (
-            <span className={styles.institution}>
-              {educationStep.institution}
-            </span>
+            <span>{educationStep.institution}</span>
           )}
 
           {educationStep.grade && (
@@ -65,15 +62,13 @@ export async function EducationStepCard({
 
         <CardLayout.Content>
           {educationStep.degree != null && educationStep.projectTitle && (
-            <span className={styles.projectTitle}>
+            <span>
               {t('thesis')}: {educationStep.projectTitle}
             </span>
           )}
 
           {educationStep.description && (
-            <span className={styles.description}>
-              {educationStep.description}
-            </span>
+            <span>{educationStep.description}</span>
           )}
         </CardLayout.Content>
 
