@@ -6,6 +6,7 @@ import { ContactForm } from '../contact-form/contact-form';
 import { Divider } from '../divider/divider';
 import { Button } from '../button/button';
 
+import { useScrollToMenuButtons } from './_hooks/useScrollToMenuButtons';
 import { useTranslations } from 'next-intl';
 import { useClassName } from '@/hooks/useClassName';
 import { useState } from 'react';
@@ -26,10 +27,22 @@ export function HomepageExtraCard({
   const [currentMenuItem, setCurrentMenuItem] = useState<MenuItem>(
     MenuItem.GetInTouch
   );
-
   const { cn } = useClassName();
   const tCommon = useTranslations('common');
   const t = useTranslations('homepage');
+
+  const { menuButtonsRef, previousScrollTopRef } =
+    useScrollToMenuButtons(currentMenuItem);
+
+  const handleMenuItemChange = (menuItem: MenuItem): void => {
+    if (currentMenuItem === menuItem) return;
+
+    const content: HTMLElement | null =
+      menuButtonsRef.current?.closest('main') ?? null;
+
+    previousScrollTopRef.current = content?.scrollTop ?? null;
+    setCurrentMenuItem(menuItem);
+  };
 
   const portfolioDetailsRoute: string =
     Route.ProjectsAndRealisations + '/' + ProjectSlug.PortfolioApplication;
@@ -45,10 +58,10 @@ export function HomepageExtraCard({
     <div className={cn(className, styles.extra_card)}>
       <RichTextContent className={styles.welcome} content={aboutMe.welcome} />
 
-      <div className={styles.menu_buttons}>
+      <div ref={menuButtonsRef} className={styles.menu_buttons}>
         <Button
           mode={currentMenuItem === MenuItem.GetInTouch ? 'primary' : 'default'}
-          onClick={(): void => setCurrentMenuItem(MenuItem.GetInTouch)}
+          onClick={(): void => handleMenuItemChange(MenuItem.GetInTouch)}
         >
           {t('get-in-touch')}
         </Button>
@@ -60,7 +73,7 @@ export function HomepageExtraCard({
               : 'default'
           }
           onClick={(): void =>
-            setCurrentMenuItem(MenuItem.ApplicationDescrition)
+            handleMenuItemChange(MenuItem.ApplicationDescrition)
           }
         >
           {portfolioDocumentation.title}
