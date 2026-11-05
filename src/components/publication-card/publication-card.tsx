@@ -14,7 +14,7 @@ export function PublicationCard({
 }: PublicationCardProps): React.ReactNode {
   return (
     <Card slug={publication.slug}>
-      <CardLayout disableIcon>
+      <CardLayout>
         <CardLayout.Header>
           <h1>{publication.title}</h1>
 
@@ -32,12 +32,13 @@ export function PublicationCard({
           <span>{publication.description}</span>
 
           <span className={styles.authors}>
-            {t('authors')}:{' '}
+            {t('authors')}:&nbsp;
             {publication.authors.map(authorToString).join(' | ')}
           </span>
 
           <span className={styles.keywords}>
-            {t('keywords')}: {publication.keywords.join(' | ')}
+            {t('keywords')}:&nbsp;
+            {publication.keywords.join(' | ')}
           </span>
         </CardLayout.Content>
 

@@ -123,7 +123,8 @@ export const publications: PublicationSeedData[] = [
         publisher:
           'Wydział Organizacji i Zarządzania Politechniki Śląskiej, Gliwice, Polska',
         keywords: [
-          'automatyczne stanowisko badawcze, agregat hydrauliczny',
+          'automatyczne stanowisko badawcze',
+          'agregat hydrauliczny',
           'jednostka sterująca cRIO',
           'LabVIEW',
           'cyfrowa korelacja obrazu',
@@ -140,7 +141,8 @@ export const publications: PublicationSeedData[] = [
         publisher:
           'Faculty of Organization and Management, Silesian University of Technology, Gliwice, Poland',
         keywords: [
-          'automatic test stand, hydraulic aggregate',
+          'automatic test stand',
+          'hydraulic aggregate',
           'CRIO control unit',
           'LabView',
           'digital image correlation',
