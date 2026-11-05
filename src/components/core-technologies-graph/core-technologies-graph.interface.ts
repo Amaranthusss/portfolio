@@ -12,3 +12,7 @@ export type CoreTechnologiesGraphNode = Node<
   CoreTechnologiesGraphNodeData,
   'technology'
 >;
+
+export type CoreTechnologiesGraphProps = {
+  groups: CoreTechnologiesGroupDTO[];
+};

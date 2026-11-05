@@ -1,26 +1,17 @@
 'use client';
-import { CoreTechnologiesGraphNode } from './_components/core-technologies-graph-node/core-technologies-graph-node';
+import { Background, Controls } from '@xyflow/react';
 import { ReactFlow } from '@xyflow/react';
 
 import { useMemo, useRef } from 'react';
 
 import type { CoreTechnologiesGraphDirection } from './core-technologies-graph.interface';
-import type { CoreTechnologiesGroupDTO } from '@/models/coreTechnologiesGroupDto';
-import type { NodeTypes } from '@xyflow/react';
+import type { CoreTechnologiesGraphProps } from './core-technologies-graph.interface';
 
 import { getCoreTechnologiesGraphLayout } from './_utils/getCoreTechnologiesGraphLayout';
 
-import { Background, Controls } from '@xyflow/react';
+import { nodeTypes } from './core-technologies-graph.config';
 
 import styles from './core-technologies-graph.module.scss';
-
-type CoreTechnologiesGraphProps = {
-  groups: CoreTechnologiesGroupDTO[];
-};
-
-const nodeTypes: NodeTypes = {
-  technology: CoreTechnologiesGraphNode,
-};
 
 export function CoreTechnologiesGraph({
   groups,

@@ -1,6 +1,7 @@
 import { useClassName } from '@/hooks/useClassName';
 
 import { Children, isValidElement } from 'react';
+import { createArea } from './_utils/createArea';
 
 import type { CardLayoutSectionProps } from './card-layout.interface';
 import type { CardLayoutComponent } from './card-layout.interface';
@@ -22,15 +23,8 @@ export const CardLayout: CardLayoutComponent = ({
 }: CardLayoutProps) => {
   const { cn } = useClassName();
 
-  let isHeader: boolean = false;
-  let isIcon: boolean = false;
-
-  const createArea = (area: Lowercase<keyof CardLayoutComponent>): string => {
-    return `"${area} ${area}"`;
-  };
-
   const sectionsData: SectionData[] =
-    Children.map(children, (child) => {
+    Children.map(children, (child): SectionData | null => {
       let name: Lowercase<keyof CardLayoutComponent> | null = null;
 
       if (!isValidElement<CardLayoutSectionProps>(child)) return null;
@@ -43,22 +37,27 @@ export const CardLayout: CardLayoutComponent = ({
 
       if (name == null) return null;
 
-      if (name === headerArea) isHeader = true;
-      if (name === iconArea) isIcon = true;
-
       return { name, props: child.props };
     })?.filter((s) => s != null) ?? [];
 
+  const hasHeader: boolean = sectionsData.some(
+    ({ name }) => name === headerArea
+  );
+
+  const hasIcon: boolean = sectionsData.some(({ name }) => name === iconArea);
+
   const gridTemplateAreas: string[] = sectionsData
-    .filter((d) => d.name !== 'header' && d.name !== 'icon')
+    .filter((d) => d.name !== headerArea && d.name !== iconArea)
     .map((d) => createArea(d.name));
 
-  if (isHeader && isIcon) {
+  if (hasHeader && hasIcon) {
     gridTemplateAreas.unshift(`"${iconArea} ${headerArea}"`);
-  } else if (isHeader && !isIcon) {
-    gridTemplateAreas.unshift(`"${headerArea} ${headerArea}"`);
-  } else if (!isHeader && isIcon) {
-    gridTemplateAreas.unshift(`"${iconArea} ${iconArea}"`);
+  } else if (hasHeader || hasIcon) {
+    const area: Lowercase<keyof CardLayoutComponent> = hasHeader
+      ? headerArea
+      : iconArea;
+
+    gridTemplateAreas.unshift(createArea(area));
   }
 
   const gridTemplateRows: string = gridTemplateAreas
