@@ -1,3 +1,4 @@
+import { revalidateCoreTechnologies } from '@/services/cache/revalidateCoreTechnologies';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 
 import type { GlobalConfig } from 'payload';
@@ -6,6 +7,10 @@ import { IconName } from '@/components/icon/icon.config';
 
 export const CoreTechnologies: GlobalConfig = {
   slug: 'core-technologies',
+
+  hooks: {
+    afterChange: [revalidateCoreTechnologies],
+  },
 
   fields: [
     {

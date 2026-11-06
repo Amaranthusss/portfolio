@@ -1,9 +1,14 @@
+import { revalidateAboutMe } from '@/services/cache/revalidateAboutMe';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 
 import type { GlobalConfig } from 'payload';
 
 export const AboutMe: GlobalConfig = {
   slug: 'about-me',
+
+  hooks: {
+    afterChange: [revalidateAboutMe],
+  },
 
   fields: [
     {
