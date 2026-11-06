@@ -25,6 +25,19 @@ import { AboutMe } from '@/globals/AboutMe';
 
 import { defaultLocale, localesAsString } from '@/i18n/locale';
 
+const databaseUrl: URL | undefined = process.env.DATABASE_URL
+  ? new URL(process.env.DATABASE_URL)
+  : undefined;
+
+if (
+  databaseUrl != null &&
+  ['prefer', 'require', 'verify-ca'].includes(
+    databaseUrl.searchParams.get('sslmode')?.toLowerCase() ?? ''
+  )
+) {
+  databaseUrl.searchParams.set('sslmode', 'verify-full');
+}
+
 export default buildConfig({
   admin: { user: Users.slug },
   editor: lexicalEditor(),
@@ -44,7 +57,7 @@ export default buildConfig({
   globals: [AboutMe, PortfolioDocumentation, CoreTechnologies, CodeStyle],
   localization: { locales: localesAsString, defaultLocale, fallback: true },
   secret: process.env.PAYLOAD_SECRET || '',
-  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URL } }),
+  db: postgresAdapter({ pool: { connectionString: databaseUrl?.toString() } }),
   sharp: sharp as SharpDependency,
   plugins: [
     vercelBlobStorage({
