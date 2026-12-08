@@ -13,8 +13,10 @@ export function Article({
     <main className={styles.article}>
       <div className={styles.content}>
         <h1 className={styles.title}>{title}</h1>
+
         {children}
-        <SkillTagList skills={skills} className={styles.skillTagList} />
+
+        <SkillTagList skills={skills} className={styles.skill_tag_list} />
       </div>
     </main>
   );
