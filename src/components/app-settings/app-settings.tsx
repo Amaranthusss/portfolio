@@ -48,6 +48,7 @@ export function AppSettings({
     <Popover
       triggerProps={settingsPopoverProps}
       popoverClassName={styles.settings_popover}
+      closeButton={mobile}
     >
       <LanguageSelector />
       <ThemeSelector />

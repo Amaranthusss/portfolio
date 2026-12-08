@@ -43,6 +43,9 @@
     "search-data-for-selected-skills": "Search data for selected skills",
     "open-advanced-search": "Open advanced search"
   },
+  "popover": {
+    "close": "Close"
+  },
   "app-settings": {
     "menu-title": "App Settings"
   },

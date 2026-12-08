@@ -31,6 +31,17 @@
   }
 }
 
+.close_button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+}
+
+.has_close_button {
+  padding-top: calc(var(--space-8) * 2 + var(--space-4));
+}
+
 @keyframes popover-enter {
   from {
     opacity: 0;

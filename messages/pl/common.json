@@ -43,6 +43,9 @@
     "search-data-for-selected-skills": "Wyszukaj dane dla wybranych umiejętności",
     "open-advanced-search": "Otwórz wyszukiwanie zaawansowane"
   },
+  "popover": {
+    "close": "Zamknij"
+  },
   "app-settings": {
     "menu-title": "Ustawienia aplikacji"
   },

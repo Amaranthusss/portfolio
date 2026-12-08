@@ -1,8 +1,10 @@
 'use client';
 import { Button } from '../button/button';
+import { Icon } from '../icon/icon';
 
 import { useLayoutEffect, useState } from 'react';
 import { useEffect, useId, useRef } from 'react';
+import { useTranslations } from 'next-intl';
 import { useClassName } from '@/hooks/useClassName';
 import { usePosition } from './_hooks/usePosition';
 
@@ -19,10 +21,12 @@ export function Popover({
   triggerProps,
   open: controlledOpen,
   defaultOpen = false,
-  onOpenChange,
+  closeButton = false,
   popoverClassName,
   placement = 'bottom',
+  onOpenChange,
 }: PopoverProps) {
+  const t = useTranslations('common.popover');
   const [popoverAttributes, setPopoverAttributes] =
     useState<React.CSSProperties>({});
 
@@ -175,6 +179,7 @@ export function Popover({
               className={cn(
                 popoverClassName,
                 styles.popover_content,
+                boolToClass(closeButton, styles.has_close_button),
                 boolToClass(isPositioned && !isClosing, styles.is_open),
                 boolToClass(isClosing, styles.is_closing)
               )}
@@ -183,6 +188,22 @@ export function Popover({
                 visibility: isPositioned ? 'visible' : 'hidden',
               }}
             >
+              {closeButton ? (
+                <Button
+                  square
+                  mode={'text'}
+                  name={`${triggerElementId}-close`}
+                  tooltip={t('close')}
+                  aria-label={t('close')}
+                  className={styles.close_button}
+                  onClick={(): void => {
+                    setOpenState(false);
+                    triggerRef.current?.focus();
+                  }}
+                >
+                  <Icon icon={Icon.All.Close} />
+                </Button>
+              ) : null}
               {children}
             </div>,
             document.body

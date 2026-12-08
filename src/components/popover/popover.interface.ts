@@ -5,6 +5,7 @@ export interface PopoverProps extends PropsWithChildren {
   triggerProps: Omit<ButtonProps, 'onClick' | 'ref'>;
   open?: boolean;
   popoverClassName?: string;
+  closeButton?: boolean;
   defaultOpen?: boolean;
   placement?: 'top' | 'bottom' | 'left' | 'right';
   onOpenChange?: (open: boolean) => void;
