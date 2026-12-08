@@ -6,6 +6,7 @@ import { Popover } from '../popover/popover';
 import { Icon } from '../icon/icon';
 
 import { useTranslations } from 'next-intl';
+import { useClassName } from '@/hooks/useClassName';
 
 import type { AppSettingsProps } from './app-settings.interface';
 import type { PopoverProps } from '../popover/popover.interface';
@@ -17,6 +18,7 @@ export function AppSettings({
   mobile = false,
   iconOnly = true,
 }: AppSettingsProps): React.ReactNode {
+  const { cn, boolToClass } = useClassName();
   const t = useTranslations('common.app-settings');
 
   const children: React.ReactNode = iconOnly ? (
@@ -33,7 +35,11 @@ export function AppSettings({
     mobile,
     children,
     square: true,
-    contentStyle: !iconOnly ? { justifyContent: 'flex-start' } : undefined,
+    className: cn(
+      styles.settings_button,
+      boolToClass(!iconOnly, styles.full_button),
+      boolToClass(mobile && !iconOnly, styles.mobile_button)
+    ),
     name: 'app-settings',
     tooltip: t('menu-title'),
   };

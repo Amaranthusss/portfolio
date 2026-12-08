@@ -14,8 +14,8 @@ export function DownloadCvButton({
   disableTooltip = false,
   ...props
 }: DownloadCvButtonProps): React.ReactNode {
+  const { cn, boolToClass } = useClassName();
   const t = useTranslations('common.download-cv');
-  const { cn } = useClassName();
 
   const href = '/files/Oskar Szkurlat CV.pdf';
 
@@ -27,7 +27,11 @@ export function DownloadCvButton({
       aria-label={t('tooltip')}
       {...props}
       href={href}
-      className={cn(styles.download_cv_button, props.className)}
+      className={cn(
+        styles.download_cv_button,
+        boolToClass(props.mobile && showText, styles.mobile_button),
+        props.className
+      )}
     >
       {showIcon && <Icon icon={Icon.All.CurriculumVitae} />}
 

@@ -9,6 +9,7 @@ import { Icon } from '../icon/icon';
 import { useModalAutoClose } from './_hooks/useModalAutoClose';
 import { useFindBySkills } from './_hooks/useFindBySkills';
 import { useTranslations } from 'next-intl';
+import { useClassName } from '@/hooks/useClassName';
 import { useRef } from 'react';
 
 import type { AdvancedSearchClientProps } from './advanced-search.client.interface';
@@ -27,6 +28,7 @@ export function AdvancedSearchClient({
   onSelectedSkillKeysChange,
   onNavigate: onNavigateHandler,
 }: AdvancedSearchClientProps): React.ReactNode {
+  const { cn, boolToClass } = useClassName();
   const t = useTranslations('common.advanced-search');
 
   const modalRef = useRef<ModalHandle>(null);
@@ -93,6 +95,10 @@ export function AdvancedSearchClient({
       <Button
         square
         mobile={mobile}
+        className={cn(
+          styles.search_button,
+          boolToClass(mobile && !iconOnly, styles.mobile_button)
+        )}
         tooltip={t('open-advanced-search')}
         onClick={open}
       >

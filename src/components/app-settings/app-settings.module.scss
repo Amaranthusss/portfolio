@@ -1,9 +1,19 @@
-.full_app_settings_button {
-  display: flex;
-  flex-direction: row;
-  gap: var(--space-4);
-  justify-content: flex-start;
-  align-items: center;
+.settings_button {
+  &.full_button > span {
+    justify-content: flex-start;
+  }
+
+  &.mobile_button > span {
+    text-align: left;
+  }
+
+  > span > .full_app_settings_button {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-4);
+    justify-content: flex-start;
+    align-items: center;
+  }
 }
 
 .settings_popover {
