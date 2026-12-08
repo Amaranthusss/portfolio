@@ -17,7 +17,7 @@ The goal of this project is to demonstrate not only what I have built, but more 
 - how I structure complex data,
 - and how I approach frontend architecture at scale.
 
-The application is powered by a custom **PostgreSQL + Prisma** schema, supporting multilingual content, skill relationships, and rich content modeling across projects, experience, education, certifications, and publications.
+The application uses **Payload CMS with PostgreSQL**, supporting localized content, skill relationships, and rich content modeling across projects, experience, education, certifications, and publications.
 
 ---
 
@@ -25,7 +25,7 @@ The application is powered by a custom **PostgreSQL + Prisma** schema, supportin
 
 - 🧠 **Skill-based Tag System** — entire content is connected through a normalized skill metadata
 - 🔍 **Advanced Filtering & Search Models** — explore content by role, technology, or skill set
-- 🌐 **Full Multilingual Support (PL / EN)** — structured i18n at database level
+- 🌐 **Multilingual Support (PL / EN)** — localized interface and CMS content
 - 🧩 **Custom Component System** — UI built entirely without external component libraries
 - 💾 **Rich Content Modeling** — projects, experience, education, certifications, publications
 - ⚡ **Type-safe Full-stack Architecture** — payload-generated schema used across the entire stack
