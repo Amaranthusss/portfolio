@@ -2,6 +2,9 @@ import { createEmptyEditorState } from '@/utils/createEmptyEditorState';
 
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical';
 
+export { portfolioApplicationContentPl } from './projects/portfolioApplication';
+export { portfolioApplicationContentEn } from './projects/portfolioApplication';
+
 export const invoiceGeneratorV1ContentPl: DefaultTypedEditorState =
   createEmptyEditorState();
 
@@ -12,12 +15,6 @@ export const amaranthusAgvContentPl: DefaultTypedEditorState =
   createEmptyEditorState();
 
 export const amaranthusAgvContentEn: DefaultTypedEditorState =
-  createEmptyEditorState();
-
-export const portfolioApplicationContentPl: DefaultTypedEditorState =
-  createEmptyEditorState();
-
-export const portfolioApplicationContentEn: DefaultTypedEditorState =
   createEmptyEditorState();
 
 export const findingPathAiContentPl: DefaultTypedEditorState =
