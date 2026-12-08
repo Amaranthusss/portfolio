@@ -1,13 +1,20 @@
+import { SkillTagList } from '../skill-tag-list/skill-tag-list';
+
 import type { ArticleProps } from './article.interface';
 
 import styles from './article.module.scss';
 
-export function Article({ title, children }: ArticleProps): React.ReactNode {
+export function Article({
+  title,
+  skills,
+  children,
+}: ArticleProps): React.ReactNode {
   return (
     <main className={styles.article}>
       <div className={styles.content}>
         <h1 className={styles.title}>{title}</h1>
         {children}
+        <SkillTagList skills={skills} className={styles.skillTagList} />
       </div>
     </main>
   );

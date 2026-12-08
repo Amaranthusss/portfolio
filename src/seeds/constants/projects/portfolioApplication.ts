@@ -53,7 +53,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -150,7 +150,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -193,7 +193,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -236,7 +236,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -279,7 +279,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -322,7 +322,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -365,7 +365,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
 
@@ -416,18 +416,6 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
         format: '',
         version: 2,
       },
-
-      {
-        type: 'paragraph',
-        format: '',
-        indent: 0,
-        version: 1,
-
-        children: [],
-        direction: null,
-        textStyle: '',
-        textFormat: 0,
-      },
     ],
     direction: null,
   },
@@ -439,12 +427,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
     format: '',
     indent: 0,
     version: 1,
+
     children: [
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -455,6 +445,7 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
             format: 0,
             version: 1,
           },
+
           {
             mode: 'normal',
             text: 'Senior Full-stack TypeScript Developer',
@@ -464,6 +455,7 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
             format: 1,
             version: 1,
           },
+
           {
             mode: 'normal',
             text: '. Data is stored in a database and managed through a CMS. Skills are a common element across the data models: they can be assigned to projects, stages of professional experience and education, certifications, and publications, and then used to search for related content.',
@@ -478,12 +470,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -497,6 +491,7 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         tag: 'ul',
         type: 'list',
@@ -504,6 +499,7 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             type: 'listitem',
@@ -511,6 +507,7 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
             format: 'justify',
             indent: 0,
             version: 1,
+
             children: [
               {
                 mode: 'normal',
@@ -524,12 +521,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
             ],
             direction: null,
           },
+
           {
             type: 'listitem',
             value: 2,
             format: 'justify',
             indent: 0,
             version: 1,
+
             children: [
               {
                 mode: 'normal',
@@ -543,12 +542,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
             ],
             direction: null,
           },
+
           {
             type: 'listitem',
             value: 3,
             format: 'justify',
             indent: 0,
             version: 1,
+
             children: [
               {
                 mode: 'normal',
@@ -566,12 +567,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         listType: 'bullet',
         direction: null,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -585,11 +588,13 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -605,12 +610,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -624,11 +631,13 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -644,12 +653,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -663,11 +674,13 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -683,12 +696,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -702,11 +717,13 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -722,12 +739,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -741,11 +760,13 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -761,12 +782,14 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         tag: 'h2',
         type: 'heading',
-        format: 'justify',
+        format: 'left',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -780,11 +803,13 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         ],
         direction: null,
       },
+
       {
         type: 'paragraph',
         format: 'justify',
         indent: 0,
         version: 1,
+
         children: [
           {
             mode: 'normal',
@@ -800,8 +825,10 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         textStyle: '',
         textFormat: 0,
       },
+
       {
         type: 'block',
+
         fields: {
           id: '6b1809e6b7c02c7df1aad4d8',
           blockName: '',
@@ -809,16 +836,6 @@ export const portfolioApplicationContentEn: ProjectSeedEditorState = {
         },
         format: '',
         version: 2,
-      },
-      {
-        type: 'paragraph',
-        format: '',
-        indent: 0,
-        version: 1,
-        children: [],
-        direction: null,
-        textStyle: '',
-        textFormat: 0,
       },
     ],
     direction: null,
