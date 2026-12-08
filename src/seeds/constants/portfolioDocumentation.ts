@@ -46,7 +46,7 @@ export const portfolioDocumentation: {
             children: [
               {
                 mode: 'normal',
-                text: 'Wszystkie dane te skonstruowane są jako struktury bazodanowe i połączone są za pomocą jednolitego systemu metadanych (zestawu umiejętności). Dzięki czemu można eksplorować całe portfolio poprzez zależności. Zdefiniowane profile umiejętności pomijają potrzebę każdorazowego, ręcznego określania zestawu technologii pod kątem danego stanowiska zawodowego.',
+                text: 'Wszystkie dane skonstruowane są jako struktury bazodanowe i połączone są za pomocą jednolitego systemu metadanych (zestawu umiejętności). Dzięki czemu można eksplorować całe portfolio poprzez zależności. Zdefiniowane profile umiejętności pomijają potrzebę każdorazowego, ręcznego określania zestawu technologii pod kątem danego stanowiska zawodowego.',
                 type: 'text',
                 style: '',
                 detail: 0,
@@ -371,7 +371,7 @@ export const portfolioDocumentation: {
             children: [
               {
                 mode: 'normal',
-                text: 'The front end is built with Next.js and React Compiler. The implemented caching and automatic revalidation mechanisms work together with data managed in Payload CMS, ensuring the highest possible performance and always up-to-date content.',
+                text: 'The front-end is built with Next.js and React Compiler. The implemented caching and automatic revalidation mechanisms work together with data managed in Payload CMS, ensuring the highest possible performance and always up-to-date content.',
                 type: 'text',
                 style: '',
                 detail: 0,

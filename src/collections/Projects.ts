@@ -1,8 +1,13 @@
+import { BlocksFeature } from '@payloadcms/richtext-lexical';
+
 import { revalidateProjectsAfterDelete } from '@/services/cache/revalidateProjects';
 import { revalidateProjects } from '@/services/cache/revalidateProjects';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
 
 import type { CollectionConfig } from 'payload';
+
+import { PortfolioLighthouseCategoriesBlock } from '@/payload/blocks/portfolio-lighthouse-categories';
+import { LighthouseCategoryBlock } from '@/payload/blocks/lighthouse-category';
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -96,7 +101,17 @@ export const Projects: CollectionConfig = {
       name: 'content',
       type: 'richText',
       localized: true,
-      editor: lexicalEditor(),
+      editor: lexicalEditor({
+        features: ({ defaultFeatures }) => [
+          ...defaultFeatures,
+          BlocksFeature({
+            blocks: [
+              LighthouseCategoryBlock,
+              PortfolioLighthouseCategoriesBlock,
+            ],
+          }),
+        ],
+      }),
     },
 
     {

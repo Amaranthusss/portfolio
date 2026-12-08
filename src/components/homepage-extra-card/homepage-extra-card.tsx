@@ -1,5 +1,5 @@
 'use client';
-import { LighthouseCategory } from './_components/lighthouse-category/lighthouse-category';
+import { PortfolioLighthouseCategories } from '../portfolio-lighthouse-categories/portfolio-lighthouse-categories';
 import { TechStackMarquee } from './_components/tech-stack-marquee/tech-stack-marquee';
 import { RichTextContent } from '../rich-text-content/rich-text-content';
 import { ContactForm } from '../contact-form/contact-form';
@@ -47,13 +47,6 @@ export function HomepageExtraCard({
   const portfolioDetailsRoute: string =
     Route.ProjectsAndRealisations + '/' + ProjectSlug.PortfolioApplication;
 
-  const lighthouseCategories: string[] = [
-    t('lighthouse-category.performance'),
-    t('lighthouse-category.accessibility'),
-    t('lighthouse-category.best-practices'),
-    t('lighthouse-category.seo'),
-  ];
-
   return (
     <div className={cn(className, styles.extra_card)}>
       <RichTextContent className={styles.welcome} content={aboutMe.welcome} />
@@ -84,14 +77,8 @@ export function HomepageExtraCard({
 
       {currentMenuItem === MenuItem.ApplicationDescrition && (
         <>
-          <div className={styles.lighthouse_categories}>
-            {lighthouseCategories.map((title: string): React.ReactNode => {
-              return <LighthouseCategory key={title} title={title} />;
-            })}
-          </div>
-
+          <PortfolioLighthouseCategories />
           <TechStackMarquee />
-
           <RichTextContent content={portfolioDocumentation.description} />
 
           <Button.AnchorButton

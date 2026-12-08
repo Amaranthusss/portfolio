@@ -1102,6 +1102,26 @@ export interface CollectionsWidget {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LighthouseCategoryBlock".
+ */
+export interface LighthouseCategoryBlock {
+  title: string;
+  value: number;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'lighthouseCategory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PortfolioLighthouseCategoriesBlock".
+ */
+export interface PortfolioLighthouseCategoriesBlock {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'portfolioLighthouseCategories';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {

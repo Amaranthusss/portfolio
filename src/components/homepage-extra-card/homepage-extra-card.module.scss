@@ -10,13 +10,6 @@
     margin-top: var(--space-4);
   }
 
-  > .lighthouse_categories {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(100px, max-content));
-    justify-content: center;
-    gap: var(--space-6) var(--space-2);
-  }
-
   @media screen and (max-width: 550px) {
     > .welcome {
       text-align: center;
