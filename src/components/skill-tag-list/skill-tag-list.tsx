@@ -3,6 +3,7 @@ import { Tag } from '@/components/tag/tag';
 
 import { useEffect, useRef, useState } from 'react';
 import { useClassName } from '@/hooks/useClassName';
+import { useTranslations } from 'next-intl';
 
 import type { SkillTagListProps } from './skill-tag-list.interface';
 import type { SkillDTO } from '@/models/skillDto';
@@ -15,6 +16,7 @@ export function SkillTagList({
   coreSkills = [],
   defaultShowAll,
 }: SkillTagListProps): React.ReactNode {
+  const t = useTranslations('common.skill-tag-list');
   const [showAll, setShowAll] = useState<boolean>(
     (defaultShowAll ?? coreSkills.length === 0) || false
   );
@@ -117,7 +119,7 @@ export function SkillTagList({
             }}
             className={styles.toggle_button_tag}
           >
-            {showAll ? 'Show core skills' : 'Show all skills'}
+            {showAll ? t('show-core-skills') : t('show-all-skills')}
           </Tag>
         </button>
       )}

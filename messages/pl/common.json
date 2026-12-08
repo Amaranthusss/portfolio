@@ -2,6 +2,10 @@
   "read-more": "Czytaj więcej",
   "skills": "Umiejętności",
   "category": "Kategoria",
+  "skill-tag-list": {
+    "show-core-skills": "Pokaż kluczowe umiejętności",
+    "show-all-skills": "Pokaż wszystkie umiejętności"
+  },
   "themes": {
     "selector": "Motyw:",
     "contrast-switch": "Wysoki kontrast:",

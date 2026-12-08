@@ -2,6 +2,10 @@
   "read-more": "Read more",
   "skills": "Skills",
   "category": "Category",
+  "skill-tag-list": {
+    "show-core-skills": "Show core skills",
+    "show-all-skills": "Show all skills"
+  },
   "themes": {
     "selector": "Theme:",
     "contrast-switch": "High contrast:",
