@@ -1102,6 +1102,15 @@ export interface CollectionsWidget {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PortfolioLighthouseCategoriesBlock".
+ */
+export interface PortfolioLighthouseCategoriesBlock {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'portfolioLighthouseCategories';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LighthouseCategoryBlock".
  */
 export interface LighthouseCategoryBlock {
@@ -1113,12 +1122,49 @@ export interface LighthouseCategoryBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "PortfolioLighthouseCategoriesBlock".
+ * via the `definition` "RichTextImageBlock".
  */
-export interface PortfolioLighthouseCategoriesBlock {
+export interface RichTextImageBlock {
+  image: number | Media;
+  /**
+   * Required for accessibility (WCAG)
+   */
+  altText: string;
+  /**
+   * Optional accessibility label for screen readers
+   */
+  ariaLabel?: string | null;
+  /**
+   * Optional caption (e.g., "Fig. 1. Application preview")
+   */
+  caption?: string | null;
+  /**
+   * Max width in pixels (optional)
+   */
+  maxWidth?: number | null;
+  /**
+   * Max height in pixels (optional)
+   */
+  maxHeight?: number | null;
+  /**
+   * Image container alignment (affects entire figure placement)
+   */
+  alignment?: ('left' | 'center' | 'right') | null;
+  /**
+   * Caption text alignment (independent from image alignment)
+   */
+  captionAlignment?: ('left' | 'center' | 'right') | null;
+  /**
+   * Image loading strategy
+   */
+  loading?: ('eager' | 'lazy') | null;
+  /**
+   * Optional image for dark theme (light theme is default)
+   */
+  darkModeSrc?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'portfolioLighthouseCategories';
+  blockType: 'richTextImage';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

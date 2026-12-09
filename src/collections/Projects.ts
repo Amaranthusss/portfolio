@@ -8,6 +8,7 @@ import type { CollectionConfig } from 'payload';
 
 import { PortfolioLighthouseCategoriesBlock } from '@/payload/blocks/portfolio-lighthouse-categories';
 import { LighthouseCategoryBlock } from '@/payload/blocks/lighthouse-category';
+import { RichTextImageBlock } from '@/payload/blocks/rich-text-image';
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
@@ -106,8 +107,9 @@ export const Projects: CollectionConfig = {
           ...defaultFeatures,
           BlocksFeature({
             blocks: [
-              LighthouseCategoryBlock,
               PortfolioLighthouseCategoriesBlock,
+              LighthouseCategoryBlock,
+              RichTextImageBlock,
             ],
           }),
         ],

@@ -1,0 +1,67 @@
+.figure {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-block-start: var(--space-9);
+  margin-block-end: var(--space-9);
+  margin-inline-start: unset;
+  margin-inline-end: unset;
+
+  &.left {
+    align-items: flex-start;
+  }
+
+  &.center {
+    align-items: center;
+  }
+
+  &.right {
+    align-items: flex-end;
+  }
+
+  > .imageWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+
+    > .caption {
+      text-wrap: balance;
+      font-size: var(--font-size-sm);
+      color: var(--text-muted);
+
+      &.left {
+        text-align: left;
+      }
+
+      &.center {
+        text-align: center;
+      }
+
+      &.right {
+        text-align: right;
+      }
+    }
+
+    > .imageContainer {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+
+      > .image {
+        width: 100%;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 100%;
+          height: auto;
+          object-fit: contain;
+          display: block;
+        }
+      }
+    }
+  }
+}
