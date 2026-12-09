@@ -342,7 +342,7 @@ export const portfolioApplicationContentPl: ProjectSeedEditorState = {
 
       {
         type: 'paragraph',
-        format: '',
+        format: 'justify',
         indent: 0,
         version: 1,
 
