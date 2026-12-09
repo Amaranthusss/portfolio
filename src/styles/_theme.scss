@@ -35,7 +35,8 @@
   --z-index-layout-active-indicator: 21;
   --z-index-modal: 30;
   --z-index-popup: 40;
-  --z-index-tooltip: 50;
+  --z-index-mask: 50;
+  --z-index-tooltip: 60;
 
   --animation-time: 500ms;
 }
@@ -48,6 +49,7 @@
   --primary-contrast-color: #ffffff;
 
   --text-color: #020f2e;
+  --text-light-color: #ffffff;
   --text-hover-color: #1a6ab4;
   --secondary-text-color: #2a7fb8;
   --placeholder-color: #8d98aa;
@@ -101,6 +103,7 @@
   --primary-contrast-color: #ffffff;
 
   --text-color: #ffffff;
+  --text-light-color: #ffffff;
   --text-hover-color: #96c9f8;
   --secondary-text-color: #d3d7dd;
   --placeholder-color: #edeff1;
@@ -154,6 +157,7 @@
   --primary-contrast-color: #000000;
 
   --text-color: #ffff00;
+  --text-light-color: #ffff00;
   --text-hover-color: #ffffff;
   --secondary-text-color: #ffff00;
   --placeholder-color: #ffff00;

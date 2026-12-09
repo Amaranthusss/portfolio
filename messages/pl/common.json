@@ -91,5 +91,11 @@
   "download-cv": {
     "button": "Pobierz Curriculum Vitae",
     "tooltip": "Pobierz CV jako plik PDF"
+  },
+  "rich-text-image": {
+    "preview": {
+      "close": "Zamknij podgląd zdjęcia"
+    }
   }
 }
+

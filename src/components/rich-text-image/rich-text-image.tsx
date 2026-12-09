@@ -1,7 +1,9 @@
 'use client';
+import { RichTextImagePreview } from './_components/rich-text-image-preview';
 import Image from 'next/image';
 
 import { useThemeHandler } from '@/hooks/useThemeHandler';
+import { useState } from 'react';
 
 import type { RichTextImageProps } from './rich-text-image.interface';
 import type { CSSProperties } from 'react';
@@ -21,6 +23,8 @@ export function RichTextImage({
   captionAlignment = 'center',
   loading = 'eager',
 }: RichTextImageProps): React.ReactElement {
+  const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
+
   const { getTheme } = useThemeHandler();
   const theme: Theme = getTheme();
 
@@ -29,8 +33,8 @@ export function RichTextImage({
   const imageSrc: RichTextImageProps['image'] =
     shouldUseDarkMode && darkModeSrc != null ? darkModeSrc : image;
 
-  const imageWidth: number = imageSrc.width || 1200;
-  const imageHeight: number = imageSrc.height || 600;
+  const imageWidth: number = imageSrc.width ?? 1200;
+  const imageHeight: number = imageSrc.height ?? 600;
   const aspectRatio: number = imageWidth / imageHeight;
 
   let displayWidth: number = imageWidth;
@@ -69,36 +73,55 @@ export function RichTextImage({
   }
 
   return (
-    <figure className={`${styles.figure} ${styles[alignment]}`}>
-      <div className={styles.imageWrapper} style={imageContainerStyle}>
-        <div className={styles.imageContainer}>
-          <div style={imageStyle} className={styles.image}>
-            <Image
-              src={imageSrc.url}
-              alt={altText}
-              aria-label={ariaLabel || altText}
-              width={displayWidth}
-              height={displayHeight}
-              quality={100}
-              loading={loading}
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-              }}
-              sizes={imageSizes}
-            />
+    <>
+      <figure className={`${styles.figure} ${styles[alignment]}`}>
+        <div className={styles.imageWrapper} style={imageContainerStyle}>
+          <div className={styles.imageContainer}>
+            <div style={imageStyle} className={styles.image}>
+              <button
+                className={styles.imageButton}
+                onClick={() => setIsPreviewOpen(true)}
+                aria-label={`View larger: ${altText}`}
+                type="button"
+              >
+                <Image
+                  src={imageSrc.url}
+                  alt={altText}
+                  aria-label={ariaLabel || altText}
+                  width={displayWidth}
+                  height={displayHeight}
+                  quality={100}
+                  loading={loading}
+                  style={{
+                    width: '100%',
+                    height: 'auto',
+                    display: 'block',
+                  }}
+                  sizes={imageSizes}
+                />
+              </button>
+            </div>
           </div>
-        </div>
 
-        {caption && (
-          <figcaption
-            className={`${styles.caption} ${styles[captionAlignment]}`}
-          >
-            {caption}
-          </figcaption>
-        )}
-      </div>
-    </figure>
+          {caption && (
+            <figcaption
+              className={`${styles.caption} ${styles[captionAlignment]}`}
+            >
+              {caption}
+            </figcaption>
+          )}
+        </div>
+      </figure>
+
+      <RichTextImagePreview
+        isOpen={isPreviewOpen}
+        imageUrl={imageSrc.url}
+        imageAlt={altText}
+        imageCaption={caption}
+        imageWidth={imageWidth}
+        imageHeight={imageHeight}
+        onClose={() => setIsPreviewOpen(false)}
+      />
+    </>
   );
 }
