@@ -82,7 +82,7 @@ export function RichTextImage({
                 className={styles.imageButton}
                 onClick={() => setIsPreviewOpen(true)}
                 aria-label={`View larger: ${altText}`}
-                type="button"
+                type={'button'}
               >
                 <Image
                   src={imageSrc.url}

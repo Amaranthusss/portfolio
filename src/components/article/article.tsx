@@ -1,3 +1,4 @@
+import { ArticleCloseButton } from './_components/article-close-button/article-close-button';
 import { ProjectLinkButton } from '../project-link-button/project-link-button';
 import { SkillTagList } from '../skill-tag-list/skill-tag-list';
 
@@ -13,9 +14,16 @@ export function Article({
   children,
 }: ArticleProps): React.ReactNode {
   return (
-    <main className={styles.article}>
+    <article className={styles.article}>
       <div className={styles.content}>
-        <h1 className={styles.title}>{title}</h1>
+        <div className={styles.header}>
+          <div />
+
+          <h1 className={styles.title}>{title}</h1>
+
+          <ArticleCloseButton className={styles.close_button} />
+        </div>
+
         <div className={styles.links}>
           {links.map((link: LinkDTO): React.ReactNode => (
             <ProjectLinkButton key={link.key} link={link} />
@@ -26,6 +34,6 @@ export function Article({
 
         <SkillTagList skills={skills} className={styles.skill_tag_list} />
       </div>
-    </main>
+    </article>
   );
 }
