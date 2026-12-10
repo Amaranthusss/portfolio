@@ -20,7 +20,8 @@ export function NavButton({
 
   const { text, icon, route, decorated } = menuItem;
 
-  const isActive: boolean = route === pathname;
+  const isActive: boolean =
+    route === pathname || pathname.startsWith(`${route}/`);
 
   const mode: ButtonProps['mode'] = decorated ? 'primary' : defaultMode;
 
