@@ -1,9 +1,13 @@
 import { DisplayDateRange } from '../display-date-range/display-date-range';
 import { SkillTagList } from '../skill-tag-list/skill-tag-list';
 import { CardLayout } from '../card-layout/card-layout';
+import { LinkButton } from '../link-button/link-button';
 import { Card } from '../card/card';
 
 import type { PublicationCardProps } from './publication-card.interface';
+import type { LinkDTO } from '@/models/linkDto';
+
+import { IconName } from '../icon/icon.config';
 
 import styles from './publication-card.module.scss';
 
@@ -45,6 +49,14 @@ export function PublicationCard({
         <CardLayout.Skills>
           <SkillTagList skills={publication.skills} />
         </CardLayout.Skills>
+
+        <CardLayout.Footer>
+          {publication.links.map(
+            ({ key, ...link }: LinkDTO): React.ReactNode => (
+              <LinkButton key={key} {...link} />
+            )
+          )}
+        </CardLayout.Footer>
       </CardLayout>
     </Card>
   );

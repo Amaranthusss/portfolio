@@ -1,6 +1,6 @@
 import { ArticleCloseButton } from './_components/article-close-button/article-close-button';
-import { ProjectLinkButton } from '../project-link-button/project-link-button';
 import { SkillTagList } from '../skill-tag-list/skill-tag-list';
+import { LinkButton } from '../link-button/link-button';
 
 import type { ArticleProps } from './article.interface';
 import type { LinkDTO } from '@/models/linkDto';
@@ -25,8 +25,8 @@ export function Article({
         </div>
 
         <div className={styles.links}>
-          {links.map((link: LinkDTO): React.ReactNode => (
-            <ProjectLinkButton key={link.key} link={link} />
+          {links.map(({ key, ...link }: LinkDTO): React.ReactNode => (
+            <LinkButton key={key} {...link} />
           ))}
         </div>
 

@@ -1,3 +1,5 @@
+import { findLinkIds } from './findLinkIds';
+
 import type { PublicationTranslationSeedData } from '../interfaces/publicationSeedData';
 import type { BasePayload, PaginatedDocs } from 'payload';
 import type { PublicationAuthorSeedData } from '../interfaces/publicationSeedData';
@@ -53,8 +55,19 @@ async function seedPublication(
     locale: 'all',
   });
 
+  const linkIds = await findLinkIds(payload, publication.links);
+
   if (existingPublication.docs.length > 0) {
-    return console.log(`[${i}] - Skipped publication: ${publication.slug}`);
+    await payload.update({
+      collection: 'publications',
+      id: existingPublication.docs[0].id,
+      data: { links: linkIds },
+      depth: 0,
+    });
+
+    return console.log(
+      `[${i}] - Updated publication links: ${publication.slug}`
+    );
   }
 
   const uniqueSkillKeys: SkillKey[] = [...new Set(publication.skills)];
@@ -110,6 +123,7 @@ async function seedPublication(
       })),
       authors: authorIds,
       skills: skillIds,
+      links: linkIds,
     },
     locale: 'pl',
     depth: 0,

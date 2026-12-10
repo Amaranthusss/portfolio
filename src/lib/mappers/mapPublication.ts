@@ -1,7 +1,9 @@
 import { isPopulatedKeyword } from './isPopulatedKeyword';
 import { isPopulatedPerson } from './isPopulatedPerson';
 import { isPopulatedSkill } from './isPopulatedSkill';
+import { isPopulatedLink } from './isPopulatedLink';
 import { mapSkill } from './mapSkill';
+import { mapLink } from './mapLink';
 
 import type { PublicationDTO } from '@/models/publicationDto';
 import type { Publication } from '../../../payload-types';
@@ -15,6 +17,8 @@ export function mapPublication(publication: Publication): PublicationDTO {
     title: publication.title ?? '',
     description: publication.description ?? '',
     publisher: publication.publisher ?? '',
+
+    links: publication.links?.filter(isPopulatedLink).map(mapLink) ?? [],
 
     keywords:
       publication.keywords?.filter(isPopulatedKeyword).map((k) => k.value) ??

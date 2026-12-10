@@ -1,6 +1,7 @@
 import type { PublicationSeedData } from '../interfaces/publicationSeedData';
 
 import { PublicationSlug } from './publicationSlug';
+import { LinkKey } from './linkKey';
 
 export const publications: PublicationSeedData[] = [
   {
@@ -60,6 +61,10 @@ export const publications: PublicationSeedData[] = [
       'Documentation',
     ],
 
+    links: [
+      LinkKey.ControllingAgvUsingGestureRecognitionAndVoiceAnalysisRelatedProject,
+    ],
+
     translations: {
       pl: {
         title:
@@ -115,6 +120,8 @@ export const publications: PublicationSeedData[] = [
     ],
 
     skills: ['LabView', 'Documentation'],
+
+    links: [],
 
     translations: {
       pl: {

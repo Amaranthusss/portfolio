@@ -1,4 +1,6 @@
+import { revalidatePublicationsAfterDelete } from '@/services/cache/revalidatePublications';
 import { revalidateProjectsAfterDelete } from '@/services/cache/revalidateProjects';
+import { revalidatePublications } from '@/services/cache/revalidatePublications';
 import { revalidateProjects } from '@/services/cache/revalidateProjects';
 
 import type { CollectionConfig } from 'payload';
@@ -9,8 +11,11 @@ export const Links: CollectionConfig = {
   slug: 'links',
 
   hooks: {
-    afterChange: [revalidateProjects],
-    afterDelete: [revalidateProjectsAfterDelete],
+    afterChange: [revalidateProjects, revalidatePublications],
+    afterDelete: [
+      revalidateProjectsAfterDelete,
+      revalidatePublicationsAfterDelete,
+    ],
   },
 
   admin: {

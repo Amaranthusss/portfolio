@@ -455,6 +455,7 @@ export interface Publication {
   slug: string;
   description: string;
   publisher: string;
+  links?: (number | Link)[] | null;
   keywords?:
     | {
         value: string;
@@ -759,6 +760,7 @@ export interface PublicationsSelect<T extends boolean = true> {
   slug?: T;
   description?: T;
   publisher?: T;
+  links?: T;
   keywords?:
     | T
     | {

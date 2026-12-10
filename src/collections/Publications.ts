@@ -46,6 +46,13 @@ export const Publications: CollectionConfig = {
     },
 
     {
+      name: 'links',
+      type: 'relationship',
+      relationTo: 'links',
+      hasMany: true,
+    },
+
+    {
       name: 'keywords',
       type: 'array',
       localized: true,

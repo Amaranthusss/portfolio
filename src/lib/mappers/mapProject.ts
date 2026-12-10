@@ -33,8 +33,11 @@ export function mapProject(project: Project): ProjectDTO {
     subname: project.subname ?? undefined,
     description: project.description ?? undefined,
     content: parseLexicalContent(project.content),
+
     links: project.links?.filter(isPopulatedLink).map(mapLink) ?? [],
+
     skills: project.skills?.filter(isPopulatedSkill).map(mapSkill) ?? [],
+
     coreSkills:
       project.coreSkills?.filter(isPopulatedSkill).map(mapSkill) ?? [],
   };

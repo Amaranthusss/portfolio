@@ -1,5 +1,6 @@
 import type { PublicationSlug } from '../constants/publicationSlug';
 import type { SkillKey } from '@/models/skillKey';
+import type { LinkKey } from '../constants/linkKey';
 import type { Locale } from '@/i18n/locale';
 import type { Person } from '../../../payload-types';
 
@@ -22,5 +23,6 @@ export interface PublicationSeedData {
   url: string;
   authors: PublicationAuthorSeedData[];
   skills: SkillKey[];
+  links: LinkKey[];
   translations: { [locale in Locale]: PublicationTranslationSeedData };
 }

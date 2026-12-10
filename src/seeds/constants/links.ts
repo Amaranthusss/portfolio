@@ -85,7 +85,7 @@ export const links: LinkSeedData[] = [
     key: LinkKey.AutomatisationOfProductionSystemsWithUsageOfAgvRelatedExperience,
     isExternal: false,
     icon: IconName.WorkStation,
-    sharedUrl: 'experience-and-education#aiut-plc-programmer',
+    sharedUrl: '/experience-and-education#aiut-plc-programmer',
     translations: {
       pl: { label: 'Powiązane stanowisko zawodowe' },
       en: { label: 'Related work station' },
@@ -97,10 +97,22 @@ export const links: LinkSeedData[] = [
     isExternal: false,
     icon: IconName.Publication,
     sharedUrl:
-      'publications#using-gesture-recognition-for-agv-control-preliminary-research',
+      '/publications#using-gesture-recognition-for-agv-control-preliminary-research',
     translations: {
       pl: { label: 'Powiązana publikacja' },
       en: { label: 'Related publication' },
+    },
+  },
+
+  {
+    key: LinkKey.ControllingAgvUsingGestureRecognitionAndVoiceAnalysisRelatedProject,
+    isExternal: false,
+    icon: IconName.Project,
+    sharedUrl:
+      '/projects-and-realisations/controlling-agv-using-gesture-recognition-and-voice-analysis',
+    translations: {
+      pl: { label: 'Powiązany projekt' },
+      en: { label: 'Related project' },
     },
   },
 ];
