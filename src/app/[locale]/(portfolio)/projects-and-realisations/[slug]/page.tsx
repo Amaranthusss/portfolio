@@ -21,7 +21,7 @@ export default async function ProjectPage({
   if (project == null) return notFound();
 
   return (
-    <Article title={project.name} skills={project.skills}>
+    <Article title={project.name} links={project.links} skills={project.skills}>
       <RichTextContent content={project.content} />
     </Article>
   );

@@ -1,3 +1,4 @@
+import { ProjectLinkButton } from '../project-link-button/project-link-button';
 import { DisplayDateRange } from '../display-date-range/display-date-range';
 import { SkillTagList } from '../skill-tag-list/skill-tag-list';
 import { AnchorButton } from '../button/_components/anchor-button/anchor-button';
@@ -110,16 +111,7 @@ export async function ProjectCard({
 
         <CardLayout.Footer className={styles.toolbar}>
           {project.links.map((link: LinkDTO): React.ReactNode => (
-            <AnchorButton
-              key={link.key}
-              href={link.url}
-              target={link.isExternal ? '_blank' : undefined}
-            >
-              {link.label}
-              {link.icon && (
-                <Icon icon={link.icon} height={'var(--font-size-xl)'} />
-              )}
-            </AnchorButton>
+            <ProjectLinkButton key={link.key} link={link} />
           ))}
 
           <AnchorButton
