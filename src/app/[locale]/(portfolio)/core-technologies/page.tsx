@@ -1,4 +1,4 @@
-import { CoreTechnologiesGraph } from '@/components/core-technologies-graph/core-technologies-graph';
+import { CoreTechnologiesCards } from '@/components/core-technologies-cards/core-technologies-cards';
 import { RichTextContent } from '@/components/rich-text-content/rich-text-content';
 import { ListModule } from '@/components/list-module/list-module';
 import { Title } from '@/components/title/title';
@@ -18,10 +18,8 @@ export default async function CoreTechnologies(): Promise<React.ReactNode> {
   return (
     <ListModule>
       <Title>{coreTechnologies.title}</Title>
-
-      <CoreTechnologiesGraph groups={coreTechnologies.groups} />
-
       <RichTextContent content={coreTechnologies.content} />
+      <CoreTechnologiesCards groups={coreTechnologies.groups} />
     </ListModule>
   );
 }
