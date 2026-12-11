@@ -50,12 +50,19 @@ export function PublicationCard({
           <SkillTagList skills={publication.skills} />
         </CardLayout.Skills>
 
-        <CardLayout.Footer>
+        <CardLayout.Footer className={styles.links}>
           {publication.links.map(
             ({ key, ...link }: LinkDTO): React.ReactNode => (
               <LinkButton key={key} {...link} />
             )
           )}
+
+          <LinkButton
+            isExternal
+            url={publication.url}
+            icon={IconName.Publication}
+            label={t('viewPublication')}
+          />
         </CardLayout.Footer>
       </CardLayout>
     </Card>
